@@ -1,0 +1,554 @@
+
+/* ==============================
+   1. GLOBAL STYLES
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #0b0615;
+    --card: #160d25;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --white: #ffffff;
+    --muted: #b9aecb;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* ==============================
+   2. NAVIGATION
+============================== */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 6, 21, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--purple);
+    border-radius: 25px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--purple);
+}
+
+/* ==============================
+   3. HERO SECTION
+============================== */
+
+.hero {
+    min-height: 90vh;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.intro,
+.section-label {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero h1 span,
+.hero h2 span,
+.section-title span {
+    color: var(--pink);
+}
+
+.hero h2 {
+    font-size: clamp(21px, 3vw, 30px);
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.9;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: linear-gradient(120deg, var(--purple), var(--pink));
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid var(--purple);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(168,85,247,0.25);
+}
+
+.social-links {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.social-links a:hover {
+    color: var(--pink);
+}
+
+/* ==============================
+   4. PROFILE PHOTO
+============================== */
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    width: 340px;
+    height: 450px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 25px;
+    border: 1px solid rgba(192,132,252,0.4);
+    box-shadow: 0 0 45px rgba(168,85,247,0.2);
+    background: var(--card);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 25px;
+}
+
+/* ==============================
+   5. COMMON SECTIONS
+============================== */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 6%;
+}
+
+.section-title {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 45px;
+}
+
+/* ==============================
+   6. ABOUT SECTION
+============================== */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 50px;
+}
+
+.about-content h3 {
+    font-size: 28px;
+    line-height: 1.5;
+    color: white;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   7. SKILLS SECTION
+============================== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+}
+
+.skill-card span {
+    font-size: 30px;
+}
+
+.skill-card h3 {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* ==============================
+   8. PROJECTS SECTION
+============================== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    position: relative;
+    padding: 30px;
+    background: linear-gradient(145deg, #1b102b, #10091c);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 30px rgba(236,72,153,0.1);
+}
+
+.project-number {
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.project-type {
+    color: var(--purple);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.tech-stack span {
+    background: rgba(168,85,247,0.13);
+    color: #d8b4fe;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 6px 12px 0 0;
+}
+
+.project-link:hover {
+    color: white;
+}
+
+/* ==============================
+   9. ACHIEVEMENTS
+============================== */
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--card);
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    border-color: var(--purple);
+    transform: translateX(5px);
+}
+
+.achievement-card > span {
+    font-size: 35px;
+}
+
+.achievement-card h3 {
+    font-size: 17px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* ==============================
+   10. CONTACT
+============================== */
+
+.contact-section {
+    text-align: center;
+}
+
+.contact-section > p:not(.section-label) {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.contact-section .hero-buttons {
+    justify-content: center;
+}
+
+/* ==============================
+   11. FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==============================
+   12. ANIMATIONS
+============================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.skill-card,
+.project-card,
+.achievement-card {
+    animation: fadeUp 0.7s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   13. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .hero-buttons,
+    .social-links {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .profile-card {
+        width: 280px;
+        height: 370px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .projects-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    .section-title {
+        margin-bottom: 30px;
+    }
+}
