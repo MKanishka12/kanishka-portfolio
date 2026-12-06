@@ -11,8 +11,8 @@ const connection = mysql.createConnection({
     database: process.env.CLOUD_DB_NAME,
     port: Number(process.env.CLOUD_DB_PORT),
     ssl: {
-        ca: fs.readFileSync(path.join(__dirname, "ca.pem"))
-    }
+    ca: process.env.CLOUD_DB_CA || fs.readFileSync(path.join(__dirname, "ca.pem"))
+}
 });
 
 connection.connect((err) => {
